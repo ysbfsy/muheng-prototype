@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>牧衡 · 中小养殖户智慧健康管理平台 — 三页原型</title>
+<style>
+:root{
+  --paper:#F2EDE3;
+  --ink:#15231B;
+  --ink-2:#54655A;
+  --ink-3:#87968C;
+  --line:#D8D0BF;
+  --pine:#123F2C;
+  --pine-2:#1E6B49;
+  --pine-soft:#E3EDE5;
+  --amber:#B9631B;
+  --amber-soft:#F8E9D5;
+  --alert:#9E2B1D;
+  --alert-soft:#F7DFD9;
+  --ok:#2C7355;
+  --ok-soft:#E4EFE7;
+  --card:#FBFAF6;
+  --s:0.78;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Source Han Sans SC",system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1100px 520px at 12% -8%, #FFFCF3 0%, rgba(255,252,243,0) 62%),
+    repeating-linear-gradient(0deg, rgba(21,35,27,.032) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, rgba(21,35,27,.032) 0 1px, transparent 1px 26px),
+    linear-gradient(168deg,#F7F3EA 0%,#EDE5D6 58%,#E5DBC9 100%);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+b,strong{font-weight:700}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+/* ============ TOP BAR ============ */
+.topbar{
+  display:flex;align-items:flex-end;gap:30px;flex-wrap:wrap;
+  padding:26px 40px 20px;
+  border-bottom:1px solid rgba(21,35,27,.13);
+}
+.brand{display:flex;align-items:flex-start;gap:14px;min-width:300px}
+.mark{
+  width:46px;height:46px;border-radius:13px;background:var(--pine);
+  display:grid;place-items:center;flex:none;
+  box-shadow:0 10px 20px -10px rgba(18,63,44,.75);
+}
+.mark svg{width:26px;height:26px}
+.brand h1{font-size:19px;letter-spacing:.01em;line-height:1.25}
+.brand h1 span{color:var(--ink-3);font-weight:500;font-size:12px;margin-left:8px;letter-spacing:.08em}
+.brand p{margin-top:5px;font-size:12px;color:var(--ink-2);letter-spacing:.01em}
+
+.flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding-bottom:3px}
+.flow b{
+  font-size:11.5px;font-weight:600;color:var(--pine);
+  background:rgba(255,255,255,.62);border:1px solid rgba(18,63,44,.22);
+  padding:5px 10px;border-radius:999px;white-space:nowrap;
+}
+.flow b.hot{background:var(--pine);color:#F3EFE5;border-color:var(--pine)}
+.flow i{font-style:normal;color:var(--ink-3);font-size:11px}
+
+.legend{margin-left:auto;display:flex;gap:14px;align-items:center;padding-bottom:6px}
+.legend span{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-2);white-space:nowrap}
+.legend em{width:8px;height:8px;border-radius:50%;display:block}
+.legend .g1{background:var(--ok)}
+.legend .g2{background:var(--amber)}
+.legend .g3{background:var(--alert)}
+
+/* ============ STAGE ============ */
+.stage{
+  display:grid;grid-template-columns:minmax(0,1fr) 306px;
+  gap:26px;padding:26px 40px 8px;align-items:start;
+}
+.phones{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.slot{display:flex;flex-direction:column;gap:10px}
+.slot-hd{display:flex;align-items:baseline;gap:8px;padding-left:2px}
+.slot-hd s{
+  font-style:normal;text-decoration:none;font-size:10.5px;font-weight:700;letter-spacing:.12em;
+  color:#F3EFE5;background:var(--pine);width:19px;height:19px;border-radius:5px;
+  display:grid;place-items:center;flex:none;
+}
+.slot-hd h3{font-size:13.5px;letter-spacing:.01em}
+.slot-hd p{font-size:11px;color:var(--ink-3);letter-spacing:.01em}
+
+.phone-wrap{
+  width:calc(375px * var(--s));
+  height:calc(812px * var(--s));
+  position:relative;
+}
+.phone{
+  position:absolute;top:0;left:0;
+  width:375px;height:812px;
+  transform:scale(var(--s));transform-origin:top left;
+  background:var(--card);
+  border:1px solid #C6BCA7;border-radius:42px;
+  box-shadow:0 30px 60px -34px rgba(16,32,22,.65), 0 2px 0 rgba(255,255,255,.7) inset;
+  display:flex;flex-direction:column;overflow:hidden;
+  animation:rise .6s cubic-bezier(.2,.7,.3,1) both;
+}
+@keyframes rise{from{opacity:0;transform:scale(var(--s)) translateY(14px)}to{opacity:1;transform:scale(var(--s)) translateY(0)}}
+
+/* status bar */
+.statusbar{
+  height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--ink);
+}
+.sysicons{display:flex;align-items:center;gap:5px;opacity:.85}
+.capsule{
+  position:absolute;top:52px;right:13px;z-index:30;
+  width:87px;height:31px;border-radius:16px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(21,35,27,.12);
+  backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:space-around;
+}
+.capsule i{width:3.5px;height:3.5px;border-radius:50%;background:#3A4A40;display:block}
+.capsule u{
+  width:14px;height:14px;border-radius:50%;border:1.4px solid #3A4A40;display:block;position:relative;
+}
+
+/* screen / pages */
+.screen{flex:1;position:relative;overflow:hidden}
+.screen::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:46px;z-index:6;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(251,250,246,0) 0%,rgba(251,250,246,.86) 52%,#FBFAF6 100%);
+}
+.page{
+  position:absolute;inset:0;overflow-y:auto;padding:10px 16px 26px;
+  display:none;
+}
+.page::-webkit-scrollbar{display:none}
+.page.is-on{display:block;animation:fade .3s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.pg-head{padding:6px 4px 0 2px;margin-bottom:14px}
+.pg-head h2{font-size:21px;letter-spacing:.02em;line-height:1.2}
+.pg-head p{font-size:11px;color:var(--ink-3);margin-top:6px;line-height:1.5}
+
+/* shed switch */
+.sheds{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap}
+.shed{
+  flex:none;font-size:11px;padding:6px 9px;border-radius:8px;
+  border:1px solid var(--line);color:var(--ink-2);background:rgba(255,255,255,.5);
+  transition:.18s;white-space:nowrap;
+}
+.shed.is-on{background:var(--pine);color:#F5F2E9;border-color:var(--pine);font-weight:600}
+
+/* risk card */
+.risk-card{
+  display:flex;gap:14px;align-items:center;
+  background:linear-gradient(135deg,#FFFDF7,#F5EFE1);
+  border:1px solid var(--line);border-radius:16px;padding:14px 14px 14px 12px;
+  margin-bottom:10px;
+}
+.donut{position:relative;width:84px;height:84px;flex:none}
+.donut svg{width:84px;height:84px;transform:rotate(-90deg)}
+.donut .track{fill:none;stroke:#E5DECE;stroke-width:7}
+.donut .bar{
+  fill:none;stroke:var(--amber);stroke-width:7;stroke-linecap:round;
+  stroke-dasharray:239;stroke-dashoffset:239;
+  transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.3,1), stroke .4s;
+}
+.donut-in{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.donut-in b{
+  font-family:"Bahnschrift","DIN Alternate","Segoe UI",sans-serif;
+  font-size:25px;line-height:1;font-variant-numeric:tabular-nums;
+}
+.donut-in small{display:block;font-size:9px;color:var(--ink-3);margin-top:3px;letter-spacing:.1em}
+.risk-body{flex:1;min-width:0}
+.lvl{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;
+  padding:3px 8px;border-radius:6px;margin-bottom:7px;
+}
+.lvl.mid{background:var(--amber-soft);color:var(--amber)}
+.lvl.low{background:var(--ok-soft);color:var(--ok)}
+.lvl.high{background:var(--alert-soft);color:var(--alert)}
+.risk-body ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.risk-body li{font-size:11px;color:var(--ink-2);line-height:1.45;padding-left:9px;position:relative}
+.risk-body li::before{
+  content:"";position:absolute;left:0;top:6px;width:3px;height:3px;border-radius:50%;background:var(--ink-3);
+}
+
+/* metrics */
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.metric{
+  background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 11px;
+  position:relative;overflow:hidden;
+}
+.metric::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#D9D2C1}
+.metric[data-st="1"]::before{background:var(--amber)}
+.metric[data-st="2"]::before{background:var(--alert)}
+.metric[data-st="0"]::before{background:var(--ok)}
+.m-top{display:flex;align-items:center;justify-content:space-between}
+.m-top span{font-size:11px;color:var(--ink-2)}
+.m-top em{font-style:normal;font-size:9px;color:var(--ink-3);letter-spacing:.02em}
+.m-val{
+  font-family:"Bahnschrift","DIN Alternate","Segoe UI",sans-serif;
+  font-size:22px;line-height:1.15;margin-top:5px;font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+}
+.m-val i{font-style:normal;font-size:10px;color:var(--ink-3);margin-left:2px;font-family:inherit;letter-spacing:0}
+.m-rng{font-size:9.5px;color:var(--ink-3);margin-top:3px}
+.metric[data-st="2"] .m-val{color:var(--alert)}
+.metric[data-st="1"] .m-val{color:var(--amber)}
+
+/* generic card */
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px;margin-bottom:10px}
+.card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.card-hd h4{font-size:12.5px;letter-spacing:.01em}
+.card-hd span{font-size:10px;color:var(--ink-3)}
+
+.chart-wrap{position:relative}
+.chart-wrap svg{display:block;width:100%;height:106px;overflow:visible}
+.x-axis{display:flex;justify-content:space-between;font-size:9px;color:var(--ink-3);margin-top:4px;letter-spacing:.04em}
+.lg{display:flex;gap:10px}
+.lg span{display:flex;align-items:center;gap:4px;font-size:9.5px;color:var(--ink-2)}
+.lg em{width:7px;height:2px;border-radius:2px;display:block}
+
+/* insight */
+.insight{
+  background:linear-gradient(135deg,#FCF0DF,#F8E7D2);
+  border:1px solid #E7CBA8;border-radius:15px;padding:12px;margin-bottom:10px;
+}
+.insight-tag{
+  display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.08em;
+  color:#8C4A10;background:rgba(255,255,255,.6);border-radius:5px;padding:3px 7px;margin-bottom:7px;
+}
+.insight p{font-size:11.5px;line-height:1.6;color:#5C3A16}
+.insight p b{color:#8C4A10}
+.link{margin-top:8px;font-size:11px;font-weight:700;color:var(--pine);display:inline-flex;gap:4px;align-items:center}
+
+/* todo */
+.todo label{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:var(--ink-2);padding:7px 0;line-height:1.5;cursor:pointer}
+.todo label+label{border-top:1px dashed #EDE7D9}
+.todo input{appearance:none;width:14px;height:14px;border:1.4px solid #BFB6A2;border-radius:4px;flex:none;margin-top:1px;position:relative;cursor:pointer}
+.todo input:checked{background:var(--pine);border-color:var(--pine)}
+.todo input:checked::after{content:"";position:absolute;left:3.5px;top:1px;width:4px;height:7px;border:1.6px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
+.todo input:checked~span{text-decoration:line-through;color:var(--ink-3)}
+
+.devices{
+  display:flex;align-items:center;gap:7px;font-size:10px;color:var(--ink-3);
+  padding:9px 11px;border:1px dashed #D9D1BE;border-radius:11px;
+}
+.dev-ok{display:inline-flex;align-items:center;gap:4px;color:var(--ok);font-weight:700}
+.pulse{width:5px;height:5px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* segmented */
+.seg{display:flex;gap:4px;background:#EFE9DB;border-radius:10px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;font-size:11.5px;padding:6px 0;border-radius:8px;color:var(--ink-2);transition:.18s}
+.seg button.is-on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(21,35,27,.14)}
+
+/* warnings */
+.warn{
+  background:#fff;border:1px solid var(--line);border-left-width:3px;border-radius:13px;
+  padding:12px;margin-bottom:9px;position:relative;
+}
+.warn.red{border-left-color:var(--alert)}
+.warn.orange{border-left-color:var(--amber)}
+.warn.yellow{border-left-color:#C99A16}
+.warn.grey{border-left-color:#9E9A8C}
+.warn h4{font-size:12.5px;line-height:1.4;letter-spacing:.01em;margin-bottom:6px}
+.sev{
+  display:inline-block;font-size:9px;font-weight:700;letter-spacing:.06em;
+  padding:2px 6px;border-radius:4px;margin-bottom:6px;
+}
+.red .sev{background:var(--alert-soft);color:var(--alert)}
+.orange .sev{background:var(--amber-soft);color:var(--amber)}
+.yellow .sev{background:#FBF0CE;color:#8A6A08}
+.grey .sev{background:#EDEBE3;color:#6E6A5C}
+.basis{font-size:10.5px;color:var(--ink-2);line-height:1.55;margin-bottom:9px}
+.basis b{color:var(--ink);font-weight:700;margin-right:4px}
+.steps{list-style:none;display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.steps li{font-size:10.5px;color:var(--ink-2);line-height:1.5;display:flex;gap:7px}
+.steps li b{
+  flex:none;width:14px;height:14px;border-radius:4px;background:#F0EBDD;
+  display:grid;place-items:center;font-size:9px;color:var(--ink);margin-top:1px;
+}
+.warn-ft{display:flex;gap:7px}
+.btn{
+  flex:1;font-size:11.5px;font-weight:600;padding:8px 0;border-radius:9px;transition:.16s;
+}
+.btn.solid{background:var(--pine);color:#F5F2E9}
+.btn.solid:active{transform:scale(.97)}
+.btn.ghost{border:1px solid rgba(18,63,44,.3);color:var(--pine);background:rgba(255,255,255,.6)}
+
+/* timeline */
+.tl{list-style:none;margin-left:2px}
+.tl li{display:flex;gap:10px;padding:0 0 12px;position:relative}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{
+  content:"";position:absolute;left:4px;top:12px;bottom:0;width:1px;background:#E5DECE;
+}
+.tl li:last-child::before{display:none}
+.tl i{
+  flex:none;width:9px;height:9px;border-radius:50%;margin-top:3px;
+  border:2px solid #D6CDB9;background:#fff;position:relative;z-index:1;
+}
+.tl .done i{background:var(--pine);border-color:var(--pine)}
+.tl .due i{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 3px rgba(185,99,27,.15)}
+.tl .late i{background:var(--alert);border-color:var(--alert)}
+.tl div{min-width:0}
+.tl b{font-size:11.5px;display:block;line-height:1.4}
+.tl span{font-size:10px;color:var(--ink-3);display:block;margin-top:2px}
+
+/* mall */
+.search{
+  display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:8px 11px;font-size:11.5px;color:var(--ink-3);margin-bottom:10px;
+}
+.rx{
+  background:linear-gradient(135deg,#123F2C,#1B5A3E);border-radius:14px;padding:12px;
+  color:#EAE7DB;margin-bottom:10px;position:relative;overflow:hidden;
+}
+.rx::after{
+  content:"";position:absolute;right:-24px;top:-30px;width:96px;height:96px;border-radius:50%;
+  background:radial-gradient(circle,rgba(226,168,86,.35),rgba(226,168,86,0) 70%);
+}
+.rx-k{font-size:9.5px;letter-spacing:.1em;color:#C8BF9F;font-weight:700}
+.rx h4{font-size:13px;margin:6px 0 4px;line-height:1.4}
+.rx p{font-size:10.5px;color:#C2C9B9;line-height:1.5}
+.rx .btn{width:auto;padding:6px 12px;margin-top:9px;background:#E9E4D3;color:var(--pine);font-size:10.5px}
+.cats{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto}
+.cats::-webkit-scrollbar{display:none}
+.cats button{
+  flex:none;font-size:11px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);
+  color:var(--ink-2);background:#fff;
+}
+.cats button.is-on{background:var(--pine);color:#F5F2E9;border-color:var(--pine)}
+
+.good{
+  background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px;
+  display:flex;gap:10px;margin-bottom:8px;
+}
+.g-thumb{
+  width:58px;height:58px;border-radius:10px;flex:none;
+  background:linear-gradient(140deg,#EDE7D7,#DFD8C5);
+  display:grid;place-items:center;color:#8A9484;font-size:9px;text-align:center;line-height:1.3;
+}
+.g-main{flex:1;min-width:0}
+.g-main h4{font-size:12px;line-height:1.35;letter-spacing:.01em}
+.spec{font-size:9.5px;color:var(--ink-3);margin-top:3px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tags span{
+  font-size:8.5px;padding:2px 5px;border-radius:4px;background:#F1EDE1;color:#6D7568;letter-spacing:.02em;
+}
+.tags .cold{background:#E1EDF1;color:#2C6070}
+.tags .rx-t{background:#F8E4DC;color:#A34A2A}
+.g-note{font-size:9px;color:var(--ink-3);margin-top:6px;line-height:1.45}
+.g-note.warn-note{color:#A34A2A}
+.g-buy{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;flex:none}
+.g-buy b{
+  font-family:"Bahnschrift","DIN Alternate","Segoe UI",sans-serif;
+  font-size:15px;font-variant-numeric:tabular-nums;
+}
+.g-buy b i{font-style:normal;font-size:9px;margin-right:1px}
+.add{
+  width:24px;height:24px;border-radius:50%;background:var(--pine);color:#fff;
+  display:grid;place-items:center;font-size:15px;line-height:1;transition:.16s;
+}
+.add:active{transform:scale(.88)}
+
+.page[data-page="2"]{padding-bottom:96px}
+
+/* cart bar */
+.cartbar{
+  position:absolute;left:14px;right:14px;bottom:74px;z-index:20;
+  height:48px;border-radius:24px;background:#123F2C;color:#F2EFE2;
+  display:flex;align-items:center;gap:10px;padding:0 6px 0 14px;
+  box-shadow:0 14px 26px -14px rgba(18,63,44,.9);
+  transform:translateY(70px);opacity:0;transition:.34s cubic-bezier(.2,.8,.3,1);
+}
+.cartbar.show{transform:none;opacity:1}
+.cartbar .ci{font-size:13px}
+.cartbar .cinfo{font-size:10.5px;flex:1;color:#CBD3C2}
+.cartbar .cinfo b{color:#fff;font-size:12px}
+.cartbar .cinfo em{font-style:normal;font-family:"Bahnschrift","DIN Alternate",sans-serif;font-size:14px;color:#EFD9A8;margin-left:4px}
+.cartbar .go{background:#E9E4D3;color:var(--pine);font-size:11.5px;font-weight:700;padding:9px 14px;border-radius:20px}
+
+/* tab bar */
+.tabbar{
+  height:62px;flex:none;display:flex;border-top:1px solid #E7E0D1;background:rgba(251,250,246,.96);
+  padding-bottom:6px;
+}
+.tabbar button{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:#96A096;font-size:9.5px;letter-spacing:.02em;transition:.18s;position:relative;
+}
+.tabbar svg{width:21px;height:21px;stroke-width:1.6}
+.tabbar button.is-on{color:var(--pine);font-weight:700}
+.tabbar button.is-on::after{
+  content:"";position:absolute;top:-1px;width:18px;height:2px;border-radius:2px;background:var(--pine);
+}
+.badge{
+  position:absolute;top:8px;right:calc(50% - 17px);min-width:15px;height:15px;border-radius:8px;
+  background:var(--alert);color:#fff;font-size:9px;display:grid;place-items:center;padding:0 4px;
+}
+
+/* toast */
+.toast{
+  position:absolute;left:50%;bottom:150px;transform:translate(-50%,10px);z-index:40;
+  background:rgba(18,32,24,.92);color:#F2EFE4;font-size:11px;line-height:1.5;
+  padding:9px 14px;border-radius:10px;max-width:250px;text-align:center;
+  opacity:0;pointer-events:none;transition:.26s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ PANEL ============ */
+.panel{
+  background:rgba(255,255,255,.58);border:1px solid rgba(21,35,27,.14);border-radius:18px;
+  padding:20px 18px;backdrop-filter:blur(7px);position:sticky;top:20px;
+}
+.panel h2{font-size:12px;letter-spacing:.14em;color:var(--ink-3);font-weight:700;margin-bottom:14px}
+.note{padding-bottom:14px;margin-bottom:14px;border-bottom:1px dashed rgba(21,35,27,.14)}
+.note:last-of-type{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.note-hd{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.note-hd s{
+  text-decoration:none;font-size:10px;font-weight:700;width:17px;height:17px;border-radius:5px;
+  display:grid;place-items:center;background:var(--pine);color:#F3EFE5;flex:none;
+}
+.note-hd h3{font-size:12.5px}
+.note p{font-size:11px;line-height:1.62;color:var(--ink-2)}
+.note p+p{margin-top:5px}
+.note p b{color:var(--ink)}
+.script{margin-top:16px;padding-top:14px;border-top:1px solid rgba(21,35,27,.14)}
+.script h2{margin-bottom:10px}
+.script ol{list-style:none;display:flex;flex-direction:column;gap:7px}
+.script li{font-size:10.5px;line-height:1.5;color:var(--ink-2);display:flex;gap:7px}
+.script li time{
+  flex:none;font-family:"Bahnschrift","DIN Alternate",sans-serif;font-size:9.5px;color:var(--pine);
+  background:var(--pine-soft);border-radius:4px;padding:1px 5px;height:16px;line-height:14px;
+}
+.script li b{color:var(--ink)}
+
+/* ============ FOOT ============ */
+.foot{
+  margin-top:14px;padding:16px 40px 26px;border-top:1px solid rgba(21,35,27,.13);
+  display:flex;gap:24px;flex-wrap:wrap;align-items:center;
+  font-size:10.5px;color:var(--ink-3);letter-spacing:.02em;
+}
+.foot b{color:var(--ink-2);font-weight:600}
+.foot .sp{margin-left:auto}
+
+@media (max-width:1320px){
+  .stage{grid-template-columns:1fr;padding:22px 28px 6px}
+  .panel{position:static;order:2;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .panel>h2,.script{grid-column:1/-1}
+  .note{border-bottom:0;border-right:1px dashed rgba(21,35,27,.14);padding:0 16px 0 0;margin:0}
+  .note:last-of-type{border-right:0}
+  .topbar{padding:22px 28px 16px;gap:20px}
+  .legend{margin-left:0;width:100%}
+}
+@media (max-width:1180px){:root{--s:.7}}
+@media (max-width:980px){
+  .phones{flex-direction:column;align-items:center}
+  .panel{grid-template-columns:1fr}
+  .note{border-right:0;padding-right:0}
+  .foot{padding:14px 22px 24px}
+  .topbar{padding:20px 22px 14px}
+  .stage{padding:18px 22px 4px}
+}
+@media (max-width:760px){:root{--s:.9}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#F0E7CE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21V9"/>
+        <path d="M12 9c0-3.3 2.2-6 5.5-6.6C17.9 6 16 8.6 12 9Z"/>
+        <path d="M12 13c0-2.6-1.8-4.8-4.5-5.3C7.2 10.6 8.8 12.7 12 13Z"/>
+      </svg>
+    </div>
+    <div>
+      <h1>牧衡<span>原型 v0.1</span></h1>
+      <p>中小养殖户 · 智慧环境监测 + 精准免疫预警 + 合规兽药电商</p>
+    </div>
+  </div>
+
+  <div class="flow">
+    <b>环境传感</b><i>→</i><b>风险评分</b><i>→</i><b class="hot">免疫预警</b><i>→</i><b>合规下单</b><i>→</i><b>数据回流</b>
+  </div>
+
+  <div class="legend">
+    <span><em class="g1"></em>正常</span>
+    <span><em class="g2"></em>关注</span>
+    <span><em class="g3"></em>超标</span>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="phones">
+
+    <!-- ============ PHONE 1 ============ -->
+    <div class="slot">
+      <div class="slot-hd"><s>01</s><h3>环境数据看板</h3><p>数据从哪来</p></div>
+      <div class="phone-wrap">
+        <div class="phone" data-phone="1">
+          <div class="statusbar">
+            <span>15:50</span>
+            <span class="sysicons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.6" height="4" rx="1"/><rect x="4.1" y="5" width="2.6" height="6" rx="1"/><rect x="8.2" y="2.7" width="2.6" height="8.3" rx="1"/><rect x="12.3" y="0" width="2.6" height="11" rx="1"/></svg>
+              <svg width="15" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1 3.6a10 10 0 0 1 14 0"/><path d="M3.6 6.3a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.4" r=".9" fill="currentColor" stroke="none"/></svg>
+              <svg width="22" height="11" viewBox="0 0 24 12" fill="none"><rect x=".6" y=".6" width="19" height="10.8" rx="3" stroke="currentColor" stroke-opacity=".45"/><rect x="2.2" y="2.2" width="14" height="7.6" rx="1.8" fill="currentColor"/><path d="M21.4 4.2v3.6a2 2 0 0 0 0-3.6Z" fill="currentColor" fill-opacity=".45"/></svg>
+            </span>
+          </div>
+          <div class="capsule"><i></i><i></i><i></i><u></u></div>
+
+          <div class="screen">
+            <section class="page is-on" data-page="0">
+              <div class="pg-head">
+                <h2>环境看板</h2>
+                <p>兴牧家庭农场 · 3 栋 · 存栏 386 头 / 300 羽</p>
+              </div>
+
+              <div class="sheds">
+                <button class="shed is-on" data-shed="s1">1 号育肥棚</button>
+                <button class="shed" data-shed="s2">2 号育肥棚</button>
+                <button class="shed" data-shed="s3">3 号蛋鸡舍</button>
+              </div>
+
+              <div class="risk-card">
+                <div class="donut">
+                  <svg viewBox="0 0 88 88">
+                    <circle class="track" cx="44" cy="44" r="38"></circle>
+                    <circle class="bar" id="ring" cx="44" cy="44" r="38"></circle>
+                  </svg>
+                  <div class="donut-in"><b id="score">68</b><small>风险分</small></div>
+                </div>
+                <div class="risk-body">
+                  <span class="lvl mid" id="lvl">● 中风险 · 建议今日处置</span>
+                  <ul id="causes">
+                    <li>氨气 32ppm，已持续 4 小时</li>
+                    <li>口蹄疫抗体 62%，待补免</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="metrics" id="metrics">
+                <div class="metric" data-st="1">
+                  <div class="m-top"><span>温度</span><em>适宜 18–26</em></div>
+                  <div class="m-val">28.4<i>°C</i></div>
+                  <div class="m-rng">偏高 · 采食量下降</div>
+                </div>
+                <div class="metric" data-st="1">
+                  <div class="m-top"><span>湿度</span><em>适宜 60–70</em></div>
+                  <div class="m-val">76<i>%</i></div>
+                  <div class="m-rng">偏高 · 球虫与腹泻风险</div>
+                </div>
+                <div class="metric" data-st="2">
+                  <div class="m-top"><span>氨气</span><em>阈值 ≤25</em></div>
+                  <div class="m-val">32<i>ppm</i></div>
+                  <div class="m-rng">超标 · 呼吸道黏膜损伤</div>
+                </div>
+                <div class="metric" data-st="0">
+                  <div class="m-top"><span>二氧化碳</span><em>阈值 ≤1500</em></div>
+                  <div class="m-val">980<i>ppm</i></div>
+                  <div class="m-rng">正常</div>
+                </div>
+              </div>
+
+              <div class="insight">
+                <span class="insight-tag">环境 → 疾病</span>
+                <p>氨气超标 4 小时，叠加 <b>2 号棚支原体疫苗未免</b>，呼吸道综合征风险上升；建议先通风降氨，再排药敏后用药。</p>
+                <button class="link" data-goto="1">查看相关预警 →</button>
+              </div>
+
+              <div class="card">
+                <div class="card-hd">
+                  <h4>24 小时趋势</h4>
+                  <div class="lg">
+                    <span><em style="background:#C08A3E"></em>温度</span>
+                    <span><em style="background:#9E2B1D"></em>氨气</span>
+                  </div>
+                </div>
+                <div class="chart-wrap"><svg id="chart" viewBox="0 0 311 106" preserveAspectRatio="none"></svg></div>
+                <div class="x-axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+              </div>
+
+              <div class="card todo">
+                <div class="card-hd"><h4>今日待办</h4><span>2 项</span></div>
+                <label><input type="checkbox"><span>1 号棚强制通风 30 分钟（氨气 32ppm）</span></label>
+                <label><input type="checkbox"><span>3 号鸡舍 禽流感加强免疫（12-09 到期）</span></label>
+              </div>
+
+              <div class="devices">
+                <span class="dev-ok"><i class="pulse"></i>6/6 在线</span>
+                <span>网关电量 82%</span>
+                <span style="margin-left:auto">12 秒前上报</span>
+              </div>
+            </section>
+
+            <section class="page" data-page="1">
+              <div class="pg-head">
+                <h2>免疫预警</h2>
+                <p>按紧急度排序 · 数据来自抗体检测、免疫记录与巡检</p>
+              </div>
+
+              <div class="seg" id="seg">
+                <button class="is-on" data-f="all">全部 4</button>
+                <button data-f="urgent">紧急 2</button>
+                <button data-f="near">关注 2</button>
+              </div>
+
+              <div class="warn-list" id="warns">
+                <article class="warn red" data-sev="urgent">
+                  <span class="sev">紧急</span>
+                  <h4>口蹄疫 · O 型抗体合格率 62%</h4>
+                  <p class="basis"><b>依据</b>采样 12 头 · 合格 7 头（阈值 ≥70%）· 12-08 拟调入 40 头</p>
+                  <ol class="steps">
+                    <li><b>1</b>全群补免 1 次 O 型灭活苗</li>
+                    <li><b>2</b>21 天后重采 12 头复检</li>
+                    <li><b>3</b>调入猪单栏隔离观察 21 天</li>
+                  </ol>
+                  <div class="warn-ft">
+                    <button class="btn ghost" data-act="vet">预约兽医</button>
+                    <button class="btn solid" data-act="buy" data-item="口蹄疫 O 型灭活疫苗" data-price="38">下单疫苗</button>
+                  </div>
+                </article>
+
+                <article class="warn orange" data-sev="urgent">
+                  <span class="sev">紧急</span>
+                  <h4>禽流感 · 新毒株免疫窗口不足</h4>
+                  <p class="basis"><b>依据</b>首免 12-01 · 距今 5 天（&lt;7 天）· 3km 内有候鸟</p>
+                  <ol class="steps">
+                    <li><b>1</b>暂缓转群与外来人员入场</li>
+                    <li><b>2</b>7 天后加强 1 次，建立群体保护</li>
+                    <li><b>3</b>加装野鸟防护网、饮水消毒</li>
+                  </ol>
+                  <div class="warn-ft">
+                    <button class="btn ghost" data-act="vet">预约兽医</button>
+                    <button class="btn solid" data-act="buy" data-item="禽流感 H5+H7 三价灭活疫苗" data-price="25">下单疫苗</button>
+                  </div>
+                </article>
+
+                <article class="warn yellow" data-sev="near">
+                  <span class="sev">关注</span>
+                  <h4>呼吸道混感 · 环境驱动</h4>
+                  <p class="basis"><b>依据</b>氨气 32ppm×4h · 支原体未免 · 2 头咳嗽</p>
+                  <ol class="steps">
+                    <li><b>1</b>通风 + 降氨，48 小时内复测</li>
+                    <li><b>2</b>先做药敏，再选敏感药物</li>
+                    <li><b>3</b>隔离咳嗽猪，观察 3 天</li>
+                  </ol>
+                  <div class="warn-ft">
+                    <button class="btn ghost" data-act="vet">预约兽医</button>
+                    <button class="btn solid" data-act="buy" data-item="替米考星预混剂 20%" data-price="45">下单药品</button>
+                  </div>
+                </article>
+
+                <article class="warn grey" data-sev="near">
+                  <span class="sev">关注</span>
+                  <h4>炭疽 · 雨季风险提示</h4>
+                  <p class="basis"><b>依据</b>5 天降雨 42mm · 2 处低洼积水 · 周边老疫区</p>
+                  <ol class="steps">
+                    <li><b>1</b>病死畜不剖检、不出售、立即上报</li>
+                    <li><b>2</b>积水区石灰消毒，每周 2 次</li>
+                    <li><b>3</b>接触人员戴手套、做好手消</li>
+                  </ol>
+                  <div class="warn-ft">
+                    <button class="btn ghost" data-act="vet">联系兽医</button>
+                    <button class="btn solid" data-act="buy" data-item="过硫酸氢钾复合粉" data-price="28">下单消毒剂</button>
+                  </div>
+                </article>
+              </div>
+
+              <div class="card">
+                <div class="card-hd"><h4>1 号棚 · 免疫程序</h4><span>按日龄自动排</span></div>
+                <ul class="tl">
+                  <li class="done"><i></i><div><b>口蹄疫 O 型 · 二免</b><span>11-18 已接种 · 抗体 62%</span></div></li>
+                  <li class="due"><i></i><div><b>口蹄疫 O 型 · 三免</b><span>12-09 到期 · 还有 3 天</span></div></li>
+                  <li><i></i><div><b>猪瘟 · 加强</b><span>12-18 · 未安排</span></div></li>
+                  <li class="late"><i></i><div><b>猪支原体 · 首免</b><span>已逾期 6 天 · 需评估</span></div></li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="page" data-page="2">
+              <div class="pg-head">
+                <h2>兽药商城</h2>
+                <p>GSP 合规 · 处方药凭方 · 冷链全程温控</p>
+              </div>
+
+              <div class="search">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+                搜药名 / 症状 / 批准文号
+              </div>
+
+              <div class="rx">
+                <div class="rx-k">按预警选药 · 1 号棚</div>
+                <h4>口蹄疫抗体 62%，建议补免 1 次</h4>
+                <p>已匹配 O 型毒株疫苗，冷链 2–8℃ 配送，21 天后可复检。</p>
+                <button class="btn" data-act="buy" data-item="口蹄疫 O 型灭活疫苗" data-price="38">加入采购单</button>
+              </div>
+
+              <div class="cats" id="cats">
+                <button class="is-on">疫苗</button>
+                <button>抗菌药</button>
+                <button>消毒</button>
+                <button>器械</button>
+                <button>防护</button>
+              </div>
+
+              <div class="goods">
+                <article class="good">
+                  <div class="g-thumb">疫苗<br>冷链</div>
+                  <div class="g-main">
+                    <h4>口蹄疫 O 型灭活疫苗</h4>
+                    <p class="spec">20ml/瓶 · O/Mya98 株</p>
+                    <div class="tags"><span class="cold">2–8℃ 冷链</span><span>兽药生字 1900••••</span></div>
+                    <p class="g-note">免疫后 21 天产生保护 · 注射应激低</p>
+                  </div>
+                  <div class="g-buy"><b><i>¥</i>38</b><button class="add" data-item="口蹄疫 O 型灭活疫苗" data-price="38">+</button></div>
+                </article>
+
+                <article class="good">
+                  <div class="g-thumb">疫苗<br>冷链</div>
+                  <div class="g-main">
+                    <h4>禽流感 H5+H7 三价灭活疫苗</h4>
+                    <p class="spec">100ml/瓶 · 鸡用</p>
+                    <div class="tags"><span class="cold">2–8℃ 冷链</span><span>兽药生字 1900••••</span></div>
+                    <p class="g-note">新毒株匹配 · 首免后 7 天加强</p>
+                  </div>
+                  <div class="g-buy"><b><i>¥</i>25</b><button class="add" data-item="禽流感 H5+H7 三价灭活疫苗" data-price="25">+</button></div>
+                </article>
+
+                <article class="good">
+                  <div class="g-thumb">抗菌药<br>处方</div>
+                  <div class="g-main">
+                    <h4>替米考星预混剂 20%</h4>
+                    <p class="spec">100g/袋 · 拌料</p>
+                    <div class="tags"><span class="rx-t">处方药</span><span>休药期 14 天</span></div>
+                    <p class="g-note">针对支原体 · 需兽医开方后发货</p>
+                  </div>
+                  <div class="g-buy"><b><i>¥</i>45</b><button class="add" data-item="替米考星预混剂 20%" data-price="45" data-rx="1">+</button></div>
+                </article>
+
+                <article class="good">
+                  <div class="g-thumb">抗菌药<br>处方</div>
+                  <div class="g-main">
+                    <h4>氟苯尼考粉 10%</h4>
+                    <p class="spec">500g/袋 · 拌料</p>
+                    <div class="tags"><span class="rx-t">处方药</span><span>休药期 20 天</span></div>
+                    <p class="g-note warn-note">本场分离菌耐药率 41%，建议先做药敏</p>
+                  </div>
+                  <div class="g-buy"><b><i>¥</i>32</b><button class="add" data-item="氟苯尼考粉 10%" data-price="32" data-rx="1">+</button></div>
+                </article>
+
+                <article class="good">
+                  <div class="g-thumb">消毒<br>环境</div>
+                  <div class="g-main">
+                    <h4>过硫酸氢钾复合粉</h4>
+                    <p class="spec">1kg/袋 · 带畜消毒</p>
+                    <div class="tags"><span>非药品</span><span>1:200 稀释</span></div>
+                    <p class="g-note">雨季消毒 · 对炭疽芽孢有效</p>
+                  </div>
+                  <div class="g-buy"><b><i>¥</i>28</b><button class="add" data-item="过硫酸氢钾复合粉" data-price="28">+</button></div>
+                </article>
+              </div>
+            </section>
+          </div>
+
+          <div class="cartbar" id="cartbar">
+            <span class="ci">🧺</span>
+            <span class="cinfo">已选 <b id="cnum">0</b> 件<em id="csum">¥0</em></span>
+            <button class="go" id="checkout">去结算</button>
+          </div>
+
+          <nav class="tabbar">
+            <button class="is-on" data-tab="0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+              看板
+            </button>
+            <button data-tab="1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2.5h-15L6 16Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>
+              预警
+              <span class="badge">2</span>
+            </button>
+            <button data-tab="2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+              商城
+            </button>
+          </nav>
+          <div class="toast" id="toast"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PHONE 2 ============ -->
+    <div class="slot">
+      <div class="slot-hd"><s>02</s><h3>免疫预警提示</h3><p>什么时候触发</p></div>
+      <div class="phone-wrap">
+        <div class="phone" data-phone="2">
+          <div class="statusbar">
+            <span>15:50</span>
+            <span class="sysicons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.6" height="4" rx="1"/><rect x="4.1" y="5" width="2.6" height="6" rx="1"/><rect x="8.2" y="2.7" width="2.6" height="8.3" rx="1"/><rect x="12.3" y="0" width="2.6" height="11" rx="1"/></svg>
+              <svg width="15" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1 3.6a10 10 0 0 1 14 0"/><path d="M3.6 6.3a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.4" r=".9" fill="currentColor" stroke="none"/></svg>
+              <svg width="22" height="11" viewBox="0 0 24 12" fill="none"><rect x=".6" y=".6" width="19" height="10.8" rx="3" stroke="currentColor" stroke-opacity=".45"/><rect x="2.2" y="2.2" width="14" height="7.6" rx="1.8" fill="currentColor"/><path d="M21.4 4.2v3.6a2 2 0 0 0 0-3.6Z" fill="currentColor" fill-opacity=".45"/></svg>
+            </span>
+          </div>
+          <div class="capsule"><i></i><i></i><i></i><u></u></div>
+
+          <div class="screen">
+            <section class="page is-on" data-page="1">
+              <div class="pg-head">
+                <h2>免疫预警</h2>
+                <p>按紧急度排序 · 数据来自抗体检测、免疫记录与巡检</p>
+              </div>
+
+              <div class="seg" id="seg">
+                <button class="is-on" data-f="all">全部 4</button>
+                <button data-f="urgent">紧急 2</button>
+                <button data-f="near">关注 2</button>
+              </div>
+
+              <div class="warn-list" id="warns">
+                <article class="warn red" data-sev="urgent">
+                  <span class="sev">紧急</span>
+                  <h4>口蹄疫 · O 型抗体合格率 62%</h4>
+                  <p class="basis"><b>依据</b>采样 12 头 · 合格 7 头（阈值 ≥70%）· 12-08 拟调入 40 头</p>
+                  <ol class="steps">
+                    <li><b>1</b>全群补免 1 次 O 型灭活苗</li>
+                    <li><b>2</b>21 天后重采 12 头复检</li>
+                    <li><b>3</b>调入猪单栏隔离观察 21 天</li>
+                  </ol>
+                  <div class="warn-ft">
+                    <button class="btn ghost" data-act="vet">预约兽医</button>
+                    <button class="btn solid" data-act="buy" data-item="口蹄疫 O 型灭活疫苗" data-price="38">下单疫苗</button>
+                  </div>
+                </article>
+
+                <article class="warn orange" data-sev="urgent">
+                  <span class="sev">紧急</span>
+                  <h4>禽流感 · 新毒株免疫窗口不足</h4>
+                  <p class="basis"><b>依据</b>首免 12-01 · 距今 5 天（&lt;7 天）· 3km 内有候鸟</p>
+                  <ol class="steps">
+                    <li><b>1</b>暂缓转群与外来人员入场</li>
+                    <li><b>2</b>7 天后加强 1 次，建立群体保护</li>
+                    <li><b>3</b>加装野鸟防护网、饮水消毒</li>
+                  </ol>
+                  <div class="warn-ft">
+                    <button class="btn ghost" data-act="vet">预约兽医</button>
+                    <button class="btn solid" data-act="buy" data-item="禽流感 H5+H7 三价灭活疫苗" data-price="25">下单疫苗</button>
+                  </div>
+                </article>
+
+                <article class="warn yellow" data-sev="near">
+                  <span class="sev">关注</span>
+                  <h4>呼吸道混感 · 环境驱动</h4>
+                  <p class="basis"><b>依据</b>氨气 32ppm×4h · 支原体未免 · 2 头咳嗽</p>
+                  <ol class="steps">
+                    <li><b>1</b>通风 + 降氨，48 小时内复测</li>
+                    <li><b>2</b>先做药敏，再选敏感药物</li>
+                    <li><b>3</b>隔离咳嗽猪，观察 3 天</li>
+                  </ol>
+                  <div class="warn-ft">
+                    <button class="btn ghost" data-act="vet">预约兽医</button>
+                    <button class="btn solid" data-act="buy" data-item="替米考星预混剂 20%" data-price="45">下单药品</button>
+                  </div>
+                </article>
+
+                <article class="warn grey" data-sev="near">
+                  <span class="sev">关注</span>
+                  <h4>炭疽 · 雨季风险提示</h4>
+                  <p class="basis"><b>依据</b>5 天降雨 42mm · 2 处低洼积水 · 周边老疫区</p>
+                  <ol class="steps">
+                    <li><b>1</b>病死畜不剖检、不出售、立即上报</li>
+                    <li><b>2</b>积水区石灰消毒，每周 2 次</li>
+                    <li><b>3</b>接触人员戴手套、做好手消</li>
+                  </ol>
+                  <div class="warn-ft">
+                    <button class="btn ghost" data-act="vet">联系兽医</button>
+                    <button class="btn solid" data-act="buy" data-item="过硫酸氢钾复合粉" data-price="28">下单消毒剂</button>
+                  </div>
+                </article>
+              </div>
+
+              <div class="card">
+                <div class="card-hd"><h4>1 号棚 · 免疫程序</h4><span>按日龄自动排</span></div>
+                <ul class="tl">
+                  <li class="done"><i></i><div><b>口蹄疫 O 型 · 二免</b><span>11-18 已接种 · 抗体 62%</span></div></li>
+                  <li class="due"><i></i><div><b>口蹄疫 O 型 · 三免</b><span>12-09 到期 · 还有 3 天</span></div></li>
+                  <li><i></i><div><b>猪瘟 · 加强</b><span>12-18 · 未安排</span></div></li>
+                  <li class="late"><i></i><div><b>猪支原体 · 首免</b><span>已逾期 6 天 · 需评估</span></div></li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="page" data-page="0">
+              <div class="pg-head">
+                <h2>环境看板</h2>
+                <p>兴牧家庭农场 · 3 栋 · 存栏 386 头 / 300 羽</p>
+              </div>
+
+              <div class="sheds">
+                <button class="shed is-on" data-shed="s1">1 号育肥棚</button>
+                <button class="shed" data-shed="s2">2 号育肥棚</button>
+                <button class="shed" data-shed="s3">3 号蛋鸡舍</button>
+              </div>
+
+              <div class="risk-card">
+                <div class="donut">
+                  <svg viewBox="0 0 88 88">
+                    <circle class="track" cx="44" cy="44" r="38"></circle>
+                    <circle class="bar" id="ring" cx="44" cy="44" r="38"></circle>
+                  </svg>
+                  <div class="donut-in"><b id="score">68</b><small>风险分</small></div>
+                </div>
+                <div class="risk-body">
+                  <span class="lvl mid" id="lvl">● 中风险 · 建议今日处置</span>
+                  <ul id="causes">
+                    <li>氨气 32ppm，已持续 4 小时</li>
+                    <li>口蹄疫抗体 62%，待补免</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="metrics" id="metrics">
+                <div class="metric" data-st="1">
+                  <div class="m-top"><span>温度</span><em>适宜 18–26</em></div>
+                  <div class="m-val">28.4<i>°C</i></div>
+                  <div class="m-rng">偏高 · 采食量下降</div>
+                </div>
+                <div class="metric" data-st="1">
+                  <div class="m-top"><span>湿度</span><em>适宜 60–70</em></div>
+                  <div class="m-val">76<i>%</i></div>
+                  <div class="m-rng">偏高 · 球虫与腹泻风险</div>
+                </div>
+                <div class="metric" data-st="2">
+                  <div class="m-top"><span>氨气</span><em>阈值 ≤25</em></div>
+                  <div class="m-val">32<i>ppm</i></div>
+                  <div class="m-rng">超标 · 呼吸道黏膜损伤</div>
+                </div>
+                <div class="metric" data-st="0">
+                  <div class="m-top"><span>二氧化碳</span><em>阈值 ≤1500</em></div>
+                  <div class="m-val">980<i>ppm</i></div>
+                  <div class="m-rng">正常</div>
+                </div>
+              </div>
+
+              <div class="insight">
+                <span class="insight-tag">环境 → 疾病</span>
+                <p>氨气超标 4 小时，叠加 <b>2 号棚支原体疫苗未免</b>，呼吸道综合征风险上升；建议先通风降氨，再排药敏后用药。</p>
+                <button class="link" data-goto="1">查看相关预警 →</button>
+              </div>
+
+              <div class="card">
+                <div class="card-hd">
+                  <h4>24 小时趋势</h4>
+                  <div class="lg">
+                    <span><em style="background:#C08A3E"></em>温度</span>
+                    <span><em style="background:#9E2B1D"></em>氨气</span>
+                  </div>
+                </div>
+                <div class="chart-wrap"><svg id="chart" viewBox="0 0 311 106" preserveAspectRatio="none"></svg></div>
+                <div class="x-axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+              </div>
+
+              <div class="card todo">
+                <div class="card-hd"><h4>今日待办</h4><span>2 项</span></div>
+                <label><input type="checkbox"><span>1 号棚强制通风 30 分钟（氨气 32ppm）</span></label>
+                <label><input type="checkbox"><span>3 号鸡舍 禽流感加强免疫（12-09 到期）</span></label>
+              </div>
+
+              <div class="devices">
+                <span class="dev-ok"><i class="pulse"></i>6/6 在线</span>
+                <span>网关电量 82%</span>
+                <span style="margin-left:auto">12 秒前上报</span>
+              </div>
+            </section>
+
+            <section class="page" data-page="2">
+              <div class="pg-head">
+                <h2>兽药商城</h2>
+                <p>GSP 合规 · 处方药凭方 · 冷链全程温控</p>
+              </div>
+
+              <div class="search">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+                搜药名 / 症状 / 批准文号
+              </div>
+
+              <div class="rx">
+                <div class="rx-k">按预警选药 · 1 号棚</div>
+                <h4>口蹄疫抗体 62%，建议补免 1 次</h4>
+                <p>已匹配 O 型毒株疫苗，冷链 2–8℃ 配送，21 天后可复检。</p>
+                <button class="btn" data-act="buy" data-item="口蹄疫 O 型灭活疫苗" data-price="38">加入采购单</button>
+              </div>
+
+              <div class="cats" id="cats">
+                <button class="is-on">疫苗</button>
+                <button>抗菌药</button>
+                <button>消毒</button>
+                <button>器械</button>
+                <button>防护</button>
+              </div>
+
+              <div class="goods">
+                <article class="good">
+                  <div class="g-thumb">疫苗<br>冷链</div>
+                  <div class="g-main">
+                    <h4>口蹄疫 O 型灭活疫苗</h4>
+                    <p class="spec">20ml/瓶 · O/Mya98 株</p>
+                    <div class="tags"><span class="cold">2–8℃ 冷链</span><span>兽药生字 1900••••</span></div>
+                    <p class="g-note">免疫后 21 天产生保护 · 注射应激低</p>
+                  </div>
+                  <div class="g-buy"><b><i>¥</i>38</b><button class="add" data-item="口蹄疫 O 型灭活疫苗" data-price="38">+</button></div>
+                </article>
+
+                <article class="good">
+                  <div class="g-thumb">疫苗<br>冷链</div>
+                  <div class="g-main">
+                    <h4>禽流感 H5+H7 三价灭活疫苗</h4>
+                    <p class="spec">100ml/瓶 · 鸡用</p>
+                    <div class="tags"><span class="cold">2–8℃ 冷链</span><span>兽药生字 1900••••</span></div>
+                    <p class="g-note">新毒株匹配 · 首免后 7 天加强</p>
+                  </div>
+                  <div class="g-buy"><b><i>¥</i>25</b><button class="add" data-item="禽流感 H5+H7 三价灭活疫苗" data-price="25">+</button></div>
+                </article>
+
+                <article class="good">
+                  <div class="g-thumb">抗菌药<br>处方</div>
+                  <div class="g-main">
+                    <h4>替米考星预混剂 20%</h4>
+                    <p class="spec">100g/袋 · 拌料</p>
+                    <div class="tags"><span class="rx-t">处方药</span><span>休药期 14 天</span></div>
+                    <p class="g-note">针对支原体 · 需兽医开方后发货</p>
+                  </div>
+                  <div class="g-buy"><b><i>¥</i>45</b><button class="add" data-item="替米考星预混剂 20%" data-price="45" data-rx="1">+</button></div>
+                </article>
+
+                <article class="good">
+                  <div class="g-thumb">抗菌药<br>处方</div>
+                  <div class="g-main">
+                    <h4>氟苯尼考粉 10%</h4>
+                    <p class="spec">500g/袋 · 拌料</p>
+                    <div class="tags"><span class="rx-t">处方药</span><span>休药期 20 天</span></div>
+                    <p class="g-note warn-note">本场分离菌耐药率 41%，建议先做药敏</p>
+                  </div>
+                  <div class="g-buy"><b><i>¥</i>32</b><button class="add" data-item="氟苯尼考粉 10%" data-price="32" data-rx="1">+</button></div>
+                </article>
+
+                <article class="good">
+                  <div class="g-thumb">消毒<br>环境</div>
+                  <div class="g-main">
+                    <h4>过硫酸氢钾复合粉</h4>
+                    <p class="spec">1kg/袋 · 带畜消毒</p>
+                    <div class="tags"><span>非药品</span><span>1:200 稀释</span></div>
+                    <p class="g-note">雨季消毒 · 对炭疽芽孢有效</p>
+                  </div>
+                  <div class="g-buy"><b><i>¥</i>28</b><button class="add" data-item="过硫酸氢钾复合粉" data-price="28">+</button></div>
+                </article>
+              </div>
+            </section>
+          </div>
+
+          <div class="cartbar" id="cartbar">
+            <span class="ci">🧺</span>
+            <span class="cinfo">已选 <b id="cnum">0</b> 件<em id="csum">¥0</em></span>
+            <button class="go" id="checkout">去结算</button>
+          </div>
+
+          <nav class="tabbar">
+            <button data-tab="0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+              看板
+            </button>
+            <button class="is-on" data-tab="1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2.5h-15L6 16Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>
+              预警
+              <span class="badge">2</span>
+            </button>
+            <button data-tab="2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+              商城
+            </button>
+          </nav>
+          <div class="toast" id="toast"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PHONE 3 ============ -->
+    <div class="slot">
+      <div class="slot-hd"><s>03</s><h3>兽药 / 疫苗商城</h3><p>怎么成交</p></div>
+      <div class="phone-wrap">
+        <div class="phone" data-phone="3">
+          <div class="statusbar">
+            <span>15:50</span>
+            <span class="sysicons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.6" height="4" rx="1"/><rect x="4.1" y="5" width="2.6" height="6" rx="1"/><rect x="8.2" y="2.7" width="2.6" height="8.3" rx="1"/><rect x="12.3" y="0" width="2.6" height="11" rx="1"/></svg>
+              <svg width="15" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1 3.6a10 10 0 0 1 14 0"/><path d="M3.6 6.3a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.4" r=".9" fill="currentColor" stroke="none"/></svg>
+              <svg width="22" height="11" viewBox="0 0 24 12" fill="none"><rect x=".6" y=".6" width="19" height="10.8" rx="3" stroke="currentColor" stroke-opacity=".45"/><rect x="2.2" y="2.2" width="14" height="7.6" rx="1.8" fill="currentColor"/><path d="M21.4 4.2v3.6a2 2 0 0 0 0-3.6Z" fill="currentColor" fill-opacity=".45"/></svg>
+            </span>
+          </div>
+          <div class="capsule"><i></i><i></i><i></i><u></u></div>
+
+          <div class="screen">
+            <section class="page is-on" data-page="2">
+              <div class="pg-head">
+                <h2>兽药商城</h2>
+                <p>GSP 合规 · 处方药凭方 · 冷链全程温控</p>
+              </div>
+
+              <div class="search">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+                搜药名 / 症状 / 批准文号
+              </div>
+
+              <div class="rx">
+                <div class="rx-k">按预警选药 · 1 号棚</div>
+                <h4>口蹄疫抗体 62%，建议补免 1 次</h4>
+                <p>已匹配 O 型毒株疫苗，冷链 2–8℃ 配送，21 天后可复检。</p>
+                <button class="btn" data-act="buy" data-item="口蹄疫 O 型灭活疫苗" data-price="38">加入采购单</button>
+              </div>
+
+              <div class="cats" id="cats">
+                <button class="is-on">疫苗</button>
+                <button>抗菌药</button>
+                <button>消毒</button>
+                <button>器械</button>
+                <button>防护</button>
+              </div>
+
+              <div class="goods">
+                <article class="good">
+                  <div class="g-thumb">疫苗<br>冷链</div>
+                  <div class="g-main">
+                    <h4>口蹄疫 O 型灭活疫苗</h4>
+                    <p class="spec">20ml/瓶 · O/Mya98 株</p>
+                    <div class="tags"><span class="cold">2–8℃ 冷链</span><span>兽药生字 1900••••</span></div>
+                    <p class="g-note">免疫后 21 天产生保护 · 注射应激低</p>
+                  </div>
+                  <div class="g-buy"><b><i>¥</i>38</b><button class="add" data-item="口蹄疫 O 型灭活疫苗" data-price="38">+</button></div>
+                </article>
+
+                <article class="good">
+                  <div class="g-thumb">疫苗<br>冷链</div>
+                  <div class="g-main">
+                    <h4>禽流感 H5+H7 三价灭活疫苗</h4>
+                    <p class="spec">100ml/瓶 · 鸡用</p>
+                    <div class="tags"><span class="cold">2–8℃ 冷链</span><span>兽药生字 1900••••</span></div>
+                    <p class="g-note">新毒株匹配 · 首免后 7 天加强</p>
+                  </div>
+                  <div class="g-buy"><b><i>¥</i>25</b><button class="add" data-item="禽流感 H5+H7 三价灭活疫苗" data-price="25">+</button></div>
+                </article>
+
+                <article class="good">
+                  <div class="g-thumb">抗菌药<br>处方</div>
+                  <div class="g-main">
+                    <h4>替米考星预混剂 20%</h4>
+                    <p class="spec">100g/袋 · 拌料</p>
+                    <div class="tags"><span class="rx-t">处方药</span><span>休药期 14 天</span></div>
+                    <p class="g-note">针对支原体 · 需兽医开方后发货</p>
+                  </div>
+                  <div class="g-buy"><b><i>¥</i>45</b><button class="add" data-item="替米考星预混剂 20%" data-price="45" data-rx="1">+</button></div>
+                </article>
+
+                <article class="good">
+                  <div class="g-thumb">抗菌药<br>处方</div>
+                  <div class="g-main">
+                    <h4>氟苯尼考粉 10%</h4>
+                    <p class="spec">500g/袋 · 拌料</p>
+                    <div class="tags"><span class="rx-t">处方药</span><span>休药期 20 天</span></div>
+                    <p class="g-note warn-note">本场分离菌耐药率 41%，建议先做药敏</p>
+                  </div>
+                  <div class="g-buy"><b><i>¥</i>32</b><button class="add" data-item="氟苯尼考粉 10%" data-price="32" data-rx="1">+</button></div>
+                </article>
+
+                <article class="good">
+                  <div class="g-thumb">消毒<br>环境</div>
+                  <div class="g-main">
+                    <h4>过硫酸氢钾复合粉</h4>
+                    <p class="spec">1kg/袋 · 带畜消毒</p>
+                    <div class="tags"><span>非药品</span><span>1:200 稀释</span></div>
+                    <p class="g-note">雨季消毒 · 对炭疽芽孢有效</p>
+                  </div>
+                  <div class="g-buy"><b><i>¥</i>28</b><button class="add" data-item="过硫酸氢钾复合粉" data-price="28">+</button></div>
+                </article>
+              </div>
+            </section>
+
+            <section class="page" data-page="0">
+              <div class="pg-head">
+                <h2>环境看板</h2>
+                <p>兴牧家庭农场 · 3 栋 · 存栏 386 头 / 300 羽</p>
+              </div>
+
+              <div class="sheds">
+                <button class="shed is-on" data-shed="s1">1 号育肥棚</button>
+                <button class="shed" data-shed="s2">2 号育肥棚</button>
+                <button class="shed" data-shed="s3">3 号蛋鸡舍</button>
+              </div>
+
+              <div class="risk-card">
+                <div class="donut">
+                  <svg viewBox="0 0 88 88">
+                    <circle class="track" cx="44" cy="44" r="38"></circle>
+                    <circle class="bar" id="ring" cx="44" cy="44" r="38"></circle>
+                  </svg>
+                  <div class="donut-in"><b id="score">68</b><small>风险分</small></div>
+                </div>
+                <div class="risk-body">
+                  <span class="lvl mid" id="lvl">● 中风险 · 建议今日处置</span>
+                  <ul id="causes">
+                    <li>氨气 32ppm，已持续 4 小时</li>
+                    <li>口蹄疫抗体 62%，待补免</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="metrics" id="metrics">
+                <div class="metric" data-st="1">
+                  <div class="m-top"><span>温度</span><em>适宜 18–26</em></div>
+                  <div class="m-val">28.4<i>°C</i></div>
+                  <div class="m-rng">偏高 · 采食量下降</div>
+                </div>
+                <div class="metric" data-st="1">
+                  <div class="m-top"><span>湿度</span><em>适宜 60–70</em></div>
+                  <div class="m-val">76<i>%</i></div>
+                  <div class="m-rng">偏高 · 球虫与腹泻风险</div>
+                </div>
+                <div class="metric" data-st="2">
+                  <div class="m-top"><span>氨气</span><em>阈值 ≤25</em></div>
+                  <div class="m-val">32<i>ppm</i></div>
+                  <div class="m-rng">超标 · 呼吸道黏膜损伤</div>
+                </div>
+                <div class="metric" data-st="0">
+                  <div class="m-top"><span>二氧化碳</span><em>阈值 ≤1500</em></div>
+                  <div class="m-val">980<i>ppm</i></div>
+                  <div class="m-rng">正常</div>
+                </div>
+              </div>
+
+              <div class="insight">
+                <span class="insight-tag">环境 → 疾病</span>
+                <p>氨气超标 4 小时，叠加 <b>2 号棚支原体疫苗未免</b>，呼吸道综合征风险上升；建议先通风降氨，再排药敏后用药。</p>
+                <button class="link" data-goto="1">查看相关预警 →</button>
+              </div>
+
+              <div class="card">
+                <div class="card-hd">
+                  <h4>24 小时趋势</h4>
+                  <div class="lg">
+                    <span><em style="background:#C08A3E"></em>温度</span>
+                    <span><em style="background:#9E2B1D"></em>氨气</span>
+                  </div>
+                </div>
+                <div class="chart-wrap"><svg id="chart" viewBox="0 0 311 106" preserveAspectRatio="none"></svg></div>
+                <div class="x-axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+              </div>
+
+              <div class="card todo">
+                <div class="card-hd"><h4>今日待办</h4><span>2 项</span></div>
+                <label><input type="checkbox"><span>1 号棚强制通风 30 分钟（氨气 32ppm）</span></label>
+                <label><input type="checkbox"><span>3 号鸡舍 禽流感加强免疫（12-09 到期）</span></label>
+              </div>
+
+              <div class="devices">
+                <span class="dev-ok"><i class="pulse"></i>6/6 在线</span>
+                <span>网关电量 82%</span>
+                <span style="margin-left:auto">12 秒前上报</span>
+              </div>
+            </section>
+
+            <section class="page" data-page="1">
+              <div class="pg-head">
+                <h2>免疫预警</h2>
+                <p>按紧急度排序 · 数据来自抗体检测、免疫记录与巡检</p>
+              </div>
+
+              <div class="seg" id="seg">
+                <button class="is-on" data-f="all">全部 4</button>
+                <button data-f="urgent">紧急 2</button>
+                <button data-f="near">关注 2</button>
+              </div>
+
+              <div class="warn-list" id="warns">
+                <article class="warn red" data-sev="urgent">
+                  <span class="sev">紧急</span>
+                  <h4>口蹄疫 · O 型抗体合格率 62%</h4>
+                  <p class="basis"><b>依据</b>采样 12 头 · 合格 7 头（阈值 ≥70%）· 12-08 拟调入 40 头</p>
+                  <ol class="steps">
+                    <li><b>1</b>全群补免 1 次 O 型灭活苗</li>
+                    <li><b>2</b>21 天后重采 12 头复检</li>
+                    <li><b>3</b>调入猪单栏隔离观察 21 天</li>
+                  </ol>
+                  <div class="warn-ft">
+                    <button class="btn ghost" data-act="vet">预约兽医</button>
+                    <button class="btn solid" data-act="buy" data-item="口蹄疫 O 型灭活疫苗" data-price="38">下单疫苗</button>
+                  </div>
+                </article>
+
+                <article class="warn orange" data-sev="urgent">
+                  <span class="sev">紧急</span>
+                  <h4>禽流感 · 新毒株免疫窗口不足</h4>
+                  <p class="basis"><b>依据</b>首免 12-01 · 距今 5 天（&lt;7 天）· 3km 内有候鸟</p>
+                  <ol class="steps">
+                    <li><b>1</b>暂缓转群与外来人员入场</li>
+                    <li><b>2</b>7 天后加强 1 次，建立群体保护</li>
+                    <li><b>3</b>加装野鸟防护网、饮水消毒</li>
+                  </ol>
+                  <div class="warn-ft">
+                    <button class="btn ghost" data-act="vet">预约兽医</button>
+                    <button class="btn solid" data-act="buy" data-item="禽流感 H5+H7 三价灭活疫苗" data-price="25">下单疫苗</button>
+                  </div>
+                </article>
+
+                <article class="warn yellow" data-sev="near">
+                  <span class="sev">关注</span>
+                  <h4>呼吸道混感 · 环境驱动</h4>
+                  <p class="basis"><b>依据</b>氨气 32ppm×4h · 支原体未免 · 2 头咳嗽</p>
+                  <ol class="steps">
+                    <li><b>1</b>通风 + 降氨，48 小时内复测</li>
+                    <li><b>2</b>先做药敏，再选敏感药物</li>
+                    <li><b>3</b>隔离咳嗽猪，观察 3 天</li>
+                  </ol>
+                  <div class="warn-ft">
+                    <button class="btn ghost" data-act="vet">预约兽医</button>
+                    <button class="btn solid" data-act="buy" data-item="替米考星预混剂 20%" data-price="45">下单药品</button>
+                  </div>
+                </article>
+
+                <article class="warn grey" data-sev="near">
+                  <span class="sev">关注</span>
+                  <h4>炭疽 · 雨季风险提示</h4>
+                  <p class="basis"><b>依据</b>5 天降雨 42mm · 2 处低洼积水 · 周边老疫区</p>
+                  <ol class="steps">
+                    <li><b>1</b>病死畜不剖检、不出售、立即上报</li>
+                    <li><b>2</b>积水区石灰消毒，每周 2 次</li>
+                    <li><b>3</b>接触人员戴手套、做好手消</li>
+                  </ol>
+                  <div class="warn-ft">
+                    <button class="btn ghost" data-act="vet">联系兽医</button>
+                    <button class="btn solid" data-act="buy" data-item="过硫酸氢钾复合粉" data-price="28">下单消毒剂</button>
+                  </div>
+                </article>
+              </div>
+
+              <div class="card">
+                <div class="card-hd"><h4>1 号棚 · 免疫程序</h4><span>按日龄自动排</span></div>
+                <ul class="tl">
+                  <li class="done"><i></i><div><b>口蹄疫 O 型 · 二免</b><span>11-18 已接种 · 抗体 62%</span></div></li>
+                  <li class="due"><i></i><div><b>口蹄疫 O 型 · 三免</b><span>12-09 到期 · 还有 3 天</span></div></li>
+                  <li><i></i><div><b>猪瘟 · 加强</b><span>12-18 · 未安排</span></div></li>
+                  <li class="late"><i></i><div><b>猪支原体 · 首免</b><span>已逾期 6 天 · 需评估</span></div></li>
+                </ul>
+              </div>
+            </section>
+          </div>
+
+          <div class="cartbar" id="cartbar">
+            <span class="ci">🧺</span>
+            <span class="cinfo">已选 <b id="cnum">0</b> 件<em id="csum">¥0</em></span>
+            <button class="go" id="checkout">去结算</button>
+          </div>
+
+          <nav class="tabbar">
+            <button data-tab="0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+              看板
+            </button>
+            <button data-tab="1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2.5h-15L6 16Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>
+              预警
+              <span class="badge">2</span>
+            </button>
+            <button class="is-on" data-tab="2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+              商城
+            </button>
+          </nav>
+          <div class="toast" id="toast"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ PANEL ============ -->
+  <aside class="panel">
+    <h2>讲解要点</h2>
+
+    <div class="note">
+      <div class="note-hd"><s>01</s><h3>这张看板证明数据是真的</h3></div>
+      <p><b>来源：</b>温湿度、氨气、CO₂ 传感器 5 分钟一报，走 4G 网关；抗体数据来自送检报告。</p>
+      <p><b>逻辑：</b>每个超标值后面都挂一句病，氨气 → 呼吸道黏膜损伤 → 支原体混感，评委能顺着往下问。</p>
+      <p><b>动作：</b>风险分不是装饰，它直接决定第 2 页的预警排序。</p>
+    </div>
+
+    <div class="note">
+      <div class="note-hd"><s>02</s><h3>预警给的是处置，不是提示</h3></div>
+      <p><b>触发：</b>抗体合格率 &lt;70%、免疫后不足 7 天、环境超标叠加未免疫，三条规则。</p>
+      <p><b>结构：</b>依据（可核查）→ 三步处置 → 两个出口。</p>
+      <p><b>转化：</b>「下单疫苗」把预警直接变成订单，这是整个商业闭环的接缝。</p>
+    </div>
+
+    <div class="note">
+      <div class="note-hd"><s>03</s><h3>商城卖的是"该用的药"</h3></div>
+      <p><b>场景带货：</b>用户不是来逛的，是从预警带着问题来的，所以顶部先给"按预警选药"。</p>
+      <p><b>合规：</b>处方药标 R、休药期、冷链标识；耐药率直接写在商品上，反向支撑"不乱用药"。</p>
+      <p><b>复购：</b>用药与抗体记录回流看板，下一次预警更准，复购不需要运营推。</p>
+    </div>
+
+    <div class="script">
+      <h2>演示脚本 · 3 分钟</h2>
+      <ol>
+        <li><time>0:00</time><span><b>看板</b>：切到 1 号棚，指着氨气 32ppm，「这个场昨天还吹着风扇以为没事」。</span></li>
+        <li><time>0:40</time><span><b>预警</b>：点红卡，「抗体 62%，三天后还要进 40 头，所以今天必须补」。</span></li>
+        <li><time>1:20</time><span><b>下单</b>：点「下单疫苗」，跳到商城，购物车自动带上——闭环走完。</span></li>
+        <li><time>2:00</time><span><b>收口</b>：点「预约兽医」，「药不是卖完就完了，服务跟着走」。</span></li>
+      </ol>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">
+  <span><b>牧衡</b> · 三页交互原型</span>
+  <span>2026-12-06</span>
+  <span>所有数值、批号均为演示样例</span>
+  <span class="sp">鼠标可点：切棚 / 切页 / 加购 / 下单</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 棚舍数据 ---------- */
+  var SHEDS = {
+    s1: {
+      score: 68, level: "mid", lvlText: "● 中风险 · 建议今日处置",
+      causes: ["氨气 32ppm，已持续 4 小时", "口蹄疫抗体 62%，待补免"],
+      m: [
+        {st:1, v:"28.4", u:"°C", rng:"偏高 · 采食量下降"},
+        {st:1, v:"76",   u:"%",  rng:"偏高 · 球虫与腹泻风险"},
+        {st:2, v:"32",   u:"ppm",rng:"超标 · 呼吸道黏膜损伤"},
+        {st:0, v:"980",  u:"ppm",rng:"正常"}
+      ],
+      t: {base:26.5, amp:3.2, ph:1.2},
+      n: {base:18,   amp:11,  ph:5.5}
+    },
+    s2: {
+      score: 54, level: "mid", lvlText: "● 中风险 · 关注通风",
+      causes: ["支原体疫苗逾期 6 天", "湿度 81%，腹泻风险上升"],
+      m: [
+        {st:0, v:"24.1", u:"°C", rng:"正常"},
+        {st:2, v:"81",   u:"%",  rng:"超标 · 球虫与腹泻风险"},
+        {st:1, v:"23",   u:"ppm",rng:"临界 · 需通风"},
+        {st:0, v:"1120", u:"ppm",rng:"正常"}
+      ],
+      t: {base:24.2, amp:1.8, ph:3.0},
+      n: {base:15,   amp:7,   ph:2.0}
+    },
+    s3: {
+      score: 41, level: "low", lvlText: "● 低风险 · 按程序免疫",
+      causes: ["禽流感加强免疫 12-09 到期"],
+      m: [
+        {st:0, v:"22.6", u:"°C", rng:"正常"},
+        {st:0, v:"64",   u:"%",  rng:"正常"},
+        {st:0, v:"14",   u:"ppm",rng:"正常"},
+        {st:0, v:"760",  u:"ppm",rng:"正常"}
+      ],
+      t: {base:22.3, amp:1.2, ph:0.4},
+      n: {base:12,   amp:3,   ph:1.0}
+    }
+  };
+
+  function series(p, n){
+    var out = [], i;
+    for (i = 0; i < n; i++){
+      out.push(p.base + p.amp * Math.sin((i + p.ph) / 3.1) + 0.9 * Math.sin(i * 1.9 + p.ph));
+    }
+    return out;
+  }
+
+  /* ---------- 折线图 ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  function el(name, attrs){
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function drawChart(svg, shed){
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var W = 311, H = 106, padT = 10, padB = 6;
+
+    var t = series(shed.t, 24), n = series(shed.n, 24);
+    var tMin = Math.min.apply(null, t) - 1.2, tMax = Math.max.apply(null, t) + 1.2;
+    var nMin = 0, nMax = Math.max(40, Math.max.apply(null, n) + 4);
+
+    function yT(v){ return padT + (1 - (v - tMin) / (tMax - tMin)) * (H - padT - padB); }
+    function yN(v){ return padT + (1 - (v - nMin) / (nMax - nMin)) * (H - padT - padB); }
+    function x(i){ return 2 + i * (W - 4) / 23; }
+
+    // 阈值虚线（氨气 25）
+    var ty = yN(25);
+    svg.appendChild(el("line", {
+      x1:0, y1:ty, x2:W, y2:ty,
+      stroke:"#B9442F", "stroke-width":1, "stroke-dasharray":"3 3", "stroke-opacity":".45"
+    }));
+    svg.appendChild(el("text", {
+      x:W - 2, y:ty - 4, "text-anchor":"end",
+      "font-size":"7.5", fill:"#B9442F", "fill-opacity":".8", "letter-spacing":"0.04em"
+    })).textContent = "阈值 25";
+
+    // 氨气面积
+    var area = "M " + x(0) + " " + (H - padB);
+    n.forEach(function(v, i){ area += " L " + x(i).toFixed(2) + " " + yN(v).toFixed(2); });
+    area += " L " + x(23) + " " + (H - padB) + " Z";
+    svg.appendChild(el("path", {d:area, fill:"url(#gN)"}));
+
+    var defs = el("defs", {});
+    var lg = el("linearGradient", {id:"gN", x1:"0", y1:"0", x2:"0", y2:"1"});
+    lg.appendChild(el("stop", {offset:"0%", "stop-color":"#9E2B1D", "stop-opacity":".18"}));
+    lg.appendChild(el("stop", {offset:"100%", "stop-color":"#9E2B1D", "stop-opacity":"0"}));
+    defs.appendChild(lg);
+    svg.insertBefore(defs, svg.firstChild);
+
+    function path(arr, yf, color, w){
+      var d = "";
+      arr.forEach(function(v, i){ d += (i ? " L " : "M ") + x(i).toFixed(2) + " " + yf(v).toFixed(2); });
+      svg.appendChild(el("path", {
+        d:d, fill:"none", stroke:color, "stroke-width":w,
+        "stroke-linecap":"round", "stroke-linejoin":"round"
+      }));
+    }
+    path(t, yT, "#C08A3E", 1.6);
+    path(n, yN, "#9E2B1D", 1.9);
+
+    // 末端点
+    svg.appendChild(el("circle", {cx:x(23), cy:yN(n[23]), r:2.6, fill:"#9E2B1D"}));
+    svg.appendChild(el("circle", {cx:x(23), cy:yN(n[23]), r:5.2, fill:"#9E2B1D", "fill-opacity":".16"}));
+  }
+
+  /* ---------- 每个手机独立初始化 ---------- */
+  document.querySelectorAll(".phone").forEach(function(phone, idx){
+    var pages  = phone.querySelectorAll(".page");
+    var tabs   = phone.querySelectorAll(".tabbar button");
+    var toastEl = phone.querySelector(".toast");
+    var cart   = {n:0, sum:0};
+    var toastTimer = null;
+
+    phone.style.animationDelay = (idx * 90) + "ms";
+
+    function go(i){
+      pages.forEach(function(p){ p.classList.toggle("is-on", +p.dataset.page === i); });
+      tabs.forEach(function(t){ t.classList.toggle("is-on", +t.dataset.tab === i); });
+      if (i === 2) updateCart(); else cartbar.classList.remove("show");
+      var on = phone.querySelector('.page[data-page="' + i + '"].is-on');
+      if (on) on.scrollTop = 0;
+    }
+
+    function toast(msg){
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2000);
+    }
+
+    tabs.forEach(function(t){
+      t.addEventListener("click", function(){ go(+t.dataset.tab); });
+    });
+
+    /* --- 看板 --- */
+    var ring  = phone.querySelector("#ring");
+    var score = phone.querySelector("#score");
+    var lvl   = phone.querySelector("#lvl");
+    var causes= phone.querySelector("#causes");
+    var chart = phone.querySelector("#chart");
+    var metrics = phone.querySelector("#metrics");
+
+    function paintShed(key){
+      var s = SHEDS[key];
+      var CIRC = 238.8;
+      ring.style.strokeDashoffset = CIRC * (1 - s.score / 100);
+      ring.style.stroke = s.level === "low" ? "#2C7355" : (s.level === "high" ? "#9E2B1D" : "#B9631B");
+      score.textContent = s.score;
+      lvl.className = "lvl " + s.level;
+      lvl.textContent = s.lvlText;
+      causes.innerHTML = s.causes.map(function(c){ return "<li>" + c + "</li>"; }).join("");
+
+      Array.prototype.forEach.call(metrics.children, function(m, i){
+        var d = s.m[i];
+        m.dataset.st = d.st;
+        m.querySelector(".m-val").innerHTML = d.v + "<i>" + d.u + "</i>";
+        m.querySelector(".m-rng").textContent = d.rng;
+      });
+
+      drawChart(chart, s);
+    }
+
+    phone.querySelectorAll(".shed").forEach(function(b){
+      b.addEventListener("click", function(){
+        phone.querySelectorAll(".shed").forEach(function(x){ x.classList.remove("is-on"); });
+        b.classList.add("is-on");
+        paintShed(b.dataset.shed);
+      });
+    });
+
+    /* --- 预警筛选 --- */
+    phone.querySelectorAll("#seg button").forEach(function(b){
+      b.addEventListener("click", function(){
+        var f = b.dataset.f;
+        phone.querySelectorAll("#seg button").forEach(function(x){ x.classList.remove("is-on"); });
+        b.classList.add("is-on");
+        phone.querySelectorAll(".warn").forEach(function(w){
+          w.style.display = (f === "all" || w.dataset.sev === f) ? "" : "none";
+        });
+      });
+    });
+
+    /* --- 购物车 --- */
+    var cartbar = phone.querySelector("#cartbar");
+    var cnum = phone.querySelector("#cnum");
+    var csum = phone.querySelector("#csum");
+
+    function updateCart(){
+      cnum.textContent = cart.n;
+      csum.textContent = "¥" + cart.sum.toFixed(2).replace(/\.00$/, "");
+      cartbar.classList.toggle("show", cart.n > 0);
+    }
+
+    function add(item, price, rx){
+      cart.n += 1;
+      cart.sum += price;
+      updateCart();
+      toast(rx ? "已加入：" + item + "（处方药需兽医开方后发货）" : "已加入：" + item);
+    }
+
+    phone.querySelectorAll(".add").forEach(function(b){
+      b.addEventListener("click", function(){
+        add(b.dataset.item, +b.dataset.price, b.dataset.rx === "1");
+      });
+    });
+
+    phone.querySelectorAll('[data-act="buy"]').forEach(function(b){
+      b.addEventListener("click", function(){
+        add(b.dataset.item, +b.dataset.price, false);
+        go(2);
+      });
+    });
+
+    phone.querySelectorAll('[data-act="vet"]').forEach(function(b){
+      b.addEventListener("click", function(){
+        toast("已提交预约，签约兽医 30 分钟内电话联系");
+      });
+    });
+
+    phone.querySelector("#checkout").addEventListener("click", function(){
+      toast("演示原型：结算页未展开，可现场口述线上支付 + 冷链配送");
+    });
+
+    phone.querySelectorAll(".cats button").forEach(function(b){
+      b.addEventListener("click", function(){
+        phone.querySelectorAll(".cats button").forEach(function(x){ x.classList.remove("is-on"); });
+        b.classList.add("is-on");
+      });
+    });
+
+    phone.querySelectorAll("[data-goto]").forEach(function(b){
+      b.addEventListener("click", function(){ go(+b.dataset.goto); });
+    });
+
+    /* --- 初始 --- */
+    paintShed("s1");
+    // 第三台机：演示"从预警下单后购物车已带上"的状态
+    if (idx === 2){ cart.n = 2; cart.sum = 63; }
+    updateCart();
+    // 首屏进度动画
+    setTimeout(function(){
+      if (ring) ring.style.strokeDashoffset = 238.8 * (1 - SHEDS.s1.score / 100);
+    }, 60);
+  });
+})();
+</script>
+</body>
+</html>
